@@ -4,7 +4,7 @@
   const page = body.dataset.page || '';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const response = await fetch('index.html');
+  const response = await fetch('/');
   if (!response.ok) throw new Error('Unable to load shared site content.');
   const source = new DOMParser().parseFromString(await response.text(), 'text/html');
 
@@ -27,10 +27,10 @@
   });
 
   const pageLinks = {
-    menu: ['menu.html', 'menu.html#order'],
-    about: ['about.html'],
-    space: ['space.html', 'space.html#events'],
-    visit: ['visit.html', 'visit.html#faq']
+    menu: ['/menu', '/menu#order'],
+    about: ['/about'],
+    space: ['/space', '/space#events'],
+    visit: ['/visit', '/visit#faq']
   };
   document.querySelectorAll('.nav-links a').forEach((link) => {
     const matches = (pageLinks[page] || []).some((href) => link.getAttribute('href') === href);
@@ -189,7 +189,7 @@
   };
   const addToOrder = (control) => {
     if (!drinkSelect) {
-      window.location.href = 'menu.html?drink=' + encodeURIComponent(control.dataset.add) + '#order';
+      window.location.href = '/menu?drink=' + encodeURIComponent(control.dataset.add) + '#order';
       return;
     }
     const name = control.dataset.add;
